@@ -399,7 +399,7 @@ const HTML_CONTENT = `
             </div>
             <h3 class="text-xl font-bold mb-2 text-slate-800 dark:text-white">身份验证</h3>
             <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">请输入管理员密码以继续操作</p>
-            <input type="password" id="password-input" placeholder="访问密码" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-600 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none mb-6 dark:text-white text-center tracking-widest text-lg transition-all">
+            <div id="password-input-slot"></div>
             <div class="flex gap-3">
                 <button id="password-cancel-btn" class="flex-1 py-2.5 rounded-xl text-slate-600 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600 font-medium transition-colors">取消</button>
                 <button id="password-confirm-btn" class="flex-1 py-2.5 rounded-xl text-white bg-emerald-500 hover:bg-emerald-600 shadow-lg shadow-emerald-500/25 font-medium transition-colors">确认登录</button>
@@ -1123,6 +1123,29 @@ const HTML_CONTENT = `
                     overlay.classList.add('hidden');
                 }
             }, 300); 
+        }
+
+        // 密码框动态创建：初始页面无密码输入框，避免 iOS 自动填密码弹窗
+        if (id === 'password-dialog-overlay') {
+            const slot = document.getElementById('password-input-slot');
+            const existing = document.getElementById('password-input');
+            if (show && slot && !existing) {
+                const input = document.createElement('input');
+                input.id = 'password-input';
+                input.type = 'text';
+                input.name = 'access-code-x';
+                input.autocomplete = 'off';
+                input.setAttribute('autocapitalize', 'off');
+                input.setAttribute('autocorrect', 'off');
+                input.setAttribute('spellcheck', 'false');
+                input.placeholder = '输入访问码';
+                input.className = 'w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-600 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none mb-6 dark:text-white text-center tracking-widest text-lg transition-all';
+                input.style.webkitTextSecurity = 'disc';
+                slot.appendChild(input);
+                input.focus();
+            } else if (!show && existing) {
+                existing.remove();
+            }
         }
     }
 
