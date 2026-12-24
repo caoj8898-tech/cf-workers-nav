@@ -4,9 +4,9 @@ const HTML_CONTENT = `
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Card Tab - 我的导航</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230a84ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235e5ce6%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ctext%20x%3D%22256%22%20y%3D%22215%22%20font-size%3D%22128%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E6%88%91%E7%9A%84%3C%2Ftext%3E%3Ctext%20x%3D%22256%22%20y%3D%22375%22%20font-size%3D%22118%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E5%AF%BC%E8%88%AA%E9%A1%B5%3C%2Ftext%3E%3C%2Fsvg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230a84ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235e5ce6%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ctext%20x%3D%22256%22%20y%3D%22215%22%20font-size%3D%22128%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E6%88%91%E7%9A%84%3C%2Ftext%3E%3Ctext%20x%3D%22256%22%20y%3D%22375%22%20font-size%3D%22118%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%E5%AF%BC%E8%88%AA%E9%A1%B5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <title>我的导航</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -179,7 +179,7 @@ const HTML_CONTENT = `
                                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
                             </svg>
                         </div>
-                        <span class="font-bold text-lg tracking-wide text-slate-700 dark:text-slate-100 hidden sm:block">我的导航</span>
+                        <span class="font-bold text-lg tracking-wide text-slate-700 dark:text-slate-100 hidden sm:block" id="site-name-text">我的导航</span>
                     </a>
 
                     <!-- Search Bar -->
@@ -272,6 +272,10 @@ const HTML_CONTENT = `
                                     <button onclick="refreshIcons()" class="w-full text-left px-3 py-2.5 flex items-center gap-3 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/30 rounded-lg group">
                                         <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v6h6M20 20v-6h-6M20 9a8 8 0 0 0-14.3-3.7L4 7M4 15a8 8 0 0 0 14.3 3.7L20 17"></path></svg>
                                         刷新图标
+                                    </button>
+                                    <button onclick="changeSiteName()" class="w-full text-left px-3 py-2.5 flex items-center gap-3 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/30 rounded-lg group">
+                                        <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                                        修改名称
                                     </button>
                                     <div class="px-3 py-2.5 flex items-center justify-between text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/30 rounded-lg group">
                                         <span class="flex items-center gap-3">
@@ -1160,6 +1164,21 @@ const HTML_CONTENT = `
 
     const imgApi = '/api/icon?url=';
     window.refreshIcons = function() { try { localStorage.setItem('iconRefresh', String(Date.now())); } catch (e) {} location.reload(); };
+    window.changeSiteName = changeSiteName;
+    function changeSiteName() {
+        var cur = localStorage.getItem('siteName') || '我的导航';
+        var n = prompt('导航名称', cur);
+        if (n === null) return;
+        n = n.trim();
+        if (!n) n = '我的导航';
+        localStorage.setItem('siteName', n);
+        document.title = n;
+        var st = document.getElementById('site-name-text');
+        if (st) st.textContent = n;
+        alert('名称已改为：' + n + '，重新添加到主屏幕生效');
+    }
+    try { var sn = localStorage.getItem('siteName'); if (sn) { document.title = sn; var st0 = document.getElementById('site-name-text'); if (st0) st0.textContent = sn; } } catch (e) {}
+
     const sUiIcon = 'data:image/x-icon;base64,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';
     const iconRefreshMark = (() => { try { return localStorage.getItem('iconRefresh') || ''; } catch (e) { return ''; } })();
 
@@ -2498,6 +2517,14 @@ export default {
 
         if (request.method === 'OPTIONS') {
             return new Response(null, { headers: corsHeaders });
+        }
+
+        if (url.pathname === '/apple-touch-icon.png') {
+            return fetch('https://raw.githubusercontent.com/caoj8898-tech/BossJ-dao-hang-ye/main/images/nav-icon.png');
+        }
+
+        if (url.pathname === '/favicon.svg' || url.pathname === '/favicon.ico') {
+            return new Response('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs><rect width="512" height="512" fill="url(#g)"/><text x="256" y="215" font-size="128" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">我的</text><text x="256" y="375" font-size="128" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">导航</text></svg>', { headers: { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' } });
         }
 
         if (url.pathname === '/api/icon') {
